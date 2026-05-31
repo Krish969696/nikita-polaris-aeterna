@@ -1,1 +1,153 @@
-Hello Niki
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Nikita Polaris Aeterna</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+background:#02030d;
+overflow:hidden;
+font-family:Georgia,serif;
+color:white;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.stars{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+}
+
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+0%,100%{opacity:.2;}
+50%{opacity:1;}
+}
+
+.title{
+font-size:clamp(2.5rem,8vw,5rem);
+color:#FFD700;
+text-shadow:
+0 0 10px gold,
+0 0 20px gold,
+0 0 40px gold;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{
+text-shadow:
+0 0 10px gold,
+0 0 20px gold;
+}
+to{
+text-shadow:
+0 0 20px gold,
+0 0 50px gold,
+0 0 90px gold;
+}
+}
+
+.subtitle{
+margin-top:15px;
+font-size:1.2rem;
+color:#ddd;
+}
+
+.seal{
+width:130px;
+height:130px;
+border:3px solid gold;
+border-radius:50%;
+margin:0 auto 30px;
+display:flex;
+justify-content:center;
+align-items:center;
+color:#FFD700;
+font-weight:bold;
+}
+
+.button{
+display:inline-block;
+margin-top:30px;
+padding:15px 30px;
+background:gold;
+color:black;
+text-decoration:none;
+border-radius:40px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div>
+
+<div class="seal">
+NIKI<br>🩷<br>NANU
+</div>
+
+<h1 class="title">
+NIKITA POLARIS AETERNA
+</h1>
+
+<div class="subtitle">
+My North Star • My Forever
+</div>
+
+<a class="button">
+⭐ Enter The Constellation Of Love
+</a>
+
+</div>
+
+<script>
+
+const stars=document.getElementById('stars');
+
+for(let i=0;i<200;i++){
+
+let s=document.createElement('div');
+
+s.className='star';
+
+let size=Math.random()*3;
+
+s.style.width=size+'px';
+s.style.height=size+'px';
+
+s.style.left=Math.random()*100+'%';
+s.style.top=Math.random()*100+'%';
+
+s.style.animationDelay=Math.random()*3+'s';
+
+stars.appendChild(s);
+
+}
+
+</script>
+
+</body>
+</html>
